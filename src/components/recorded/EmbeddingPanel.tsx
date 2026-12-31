@@ -10,7 +10,6 @@ export function EmbeddingPanel({ recording }: { recording: Recording }) {
 
   return (
     <Tile className="lab__panel">
-      <p className="lab__stage">Stage 3</p>
       <h2>Each token becomes a list of numbers</h2>
       <p>
         Every ID looks up {index.hiddenSize} numbers. Here are the first {shown}, one row per token.

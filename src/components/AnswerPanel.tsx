@@ -1,10 +1,13 @@
-import { Button, Tile } from '@carbon/react';
+import { Button, Slider, Tile } from '@carbon/react';
+import type { Settings } from '../model/sampling';
 import { model } from '../content/stages';
 import { MAX_ANSWER_TOKENS } from '../model/limits';
 import { SourceLabel } from './SourceLabel';
 
 interface Props {
   text: string;
+  settings: Settings;
+  onSettings: (settings: Settings) => void;
   promptTokens: number;
   answerIds: number[];
   answerText: string;
@@ -14,7 +17,7 @@ interface Props {
 }
 
 export function AnswerPanel(props: Props) {
-  const { text, promptTokens, answerIds, answerText, busy, onGenerate, onStop } = props;
+  const { text, settings, onSettings, promptTokens, answerIds, answerText, busy, onGenerate, onStop } = props;
   const count = answerIds.length;
   const ended = answerIds.at(-1) === model.endTokenId;
   const full = count >= MAX_ANSWER_TOKENS;
@@ -22,8 +25,15 @@ export function AnswerPanel(props: Props) {
 
   return (
     <Tile className="lab__panel">
-      <p className="lab__stage">Stage 7</p>
       <h2>Pick one, add it, go again</h2>
+      <Slider
+        labelText="Temperature"
+        min={0}
+        max={2}
+        step={0.1}
+        value={settings.temperature}
+        onChange={({ value }) => onSettings({ ...settings, temperature: value })}
+      />
       <p className="answer">
         {text}
         <mark>{shown}</mark>

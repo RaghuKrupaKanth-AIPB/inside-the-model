@@ -34,7 +34,6 @@ export function NextTokenPanel({ prediction, settings, onChange }: Props) {
 
   return (
     <Tile className="lab__panel">
-      <p className="lab__stage">Stage 6</p>
       <h2>Which token comes next?</h2>
       <p>
         The model scores all {model.vocabSize.toLocaleString('en')} tokens. These are the top{' '}

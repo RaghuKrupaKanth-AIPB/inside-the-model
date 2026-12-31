@@ -1,7 +1,8 @@
 import { stages } from '../content/stages';
+import type { Progress } from '../progress/progress';
 import { StageCard } from './StageCard';
 
-export function TeardownBoard() {
+export function TeardownBoard({ progress }: { progress: Progress }) {
   return (
     <section className="board" aria-labelledby="board-title">
       <h2 id="board-title">The teardown board</h2>
@@ -12,7 +13,7 @@ export function TeardownBoard() {
       <ol className="board__grid">
         {stages.map((stage, index) => (
           <li key={stage.id}>
-            <StageCard stage={stage} number={index + 1} />
+            <StageCard stage={stage} number={index + 1} done={progress.stages[stage.id]} />
           </li>
         ))}
       </ol>

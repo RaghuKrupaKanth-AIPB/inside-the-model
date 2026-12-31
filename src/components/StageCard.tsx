@@ -1,8 +1,9 @@
-import { Tile } from '@carbon/react';
+import { Button, Tile } from '@carbon/react';
+import type { StageProgress } from '../progress/progress';
 import type { Stage } from '../content/stages';
 import { SourceLabel } from './SourceLabel';
 
-export function StageCard({ stage, number }: { stage: Stage; number: number }) {
+export function StageCard({ stage, number, done }: { stage: Stage; number: number; done?: StageProgress }) {
   return (
     <Tile className="stage-card">
       <p className="stage-card__number">Stage {number}</p>
@@ -21,6 +22,10 @@ export function StageCard({ stage, number }: { stage: Stage; number: number }) {
         <p>{stage.misconception}</p>
       </details>
 
+      <p className="stage-card__status">
+        {done?.check ? `Done · ${done.check.correct ? 1 : 0} of 1` : done ? 'Started' : 'Not started'}
+      </p>
+      <Button size="sm" kind="tertiary" href={`#/stage/${number}`}>Open stage {number}</Button>
       <SourceLabel kind="ILLUSTRATION" />
     </Tile>
   );

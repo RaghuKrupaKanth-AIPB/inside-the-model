@@ -19,7 +19,8 @@ Then open http://localhost:5173.
 
 ## Where to edit the words
 
-All stage text is in `src/content/stages.json`.
+All stage text is in `src/content/stages.json`. The guesses, stage checks and cause-and-effect
+links are in `src/content/quiz.json`. Progress is saved in your browser only.
 
 ## The live model
 

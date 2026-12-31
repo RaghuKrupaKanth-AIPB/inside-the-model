@@ -10,7 +10,6 @@ export function TokenPanel({ prompt }: { prompt: Encoded }) {
 
   return (
     <Tile className="lab__panel">
-      <p className="lab__stage">Stages 1 and 2</p>
       <h2>Your text as tokens and IDs</h2>
       <p>
         {count.toLocaleString('en')} {count === 1 ? 'token' : 'tokens'}. A dot (·) is a space. The

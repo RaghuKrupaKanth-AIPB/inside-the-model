@@ -36,7 +36,6 @@ export function AttentionPanel({ recording }: { recording: Recording }) {
 
   return (
     <Tile className="lab__panel">
-      <p className="lab__stage">Stage 4</p>
       <h2>Attention: where each token pulls information from</h2>
       <div className="coming">
         <span>Recorded example. Live attention is coming.</span>

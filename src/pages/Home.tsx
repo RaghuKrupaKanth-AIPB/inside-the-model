@@ -1,28 +1,35 @@
-import { useState } from 'react';
-import { TextArea } from '@carbon/react';
-import { LiveLab } from '../components/LiveLab';
+import { Button } from '@carbon/react';
+import type { Live } from '../app/useLive';
+import { CauseLinks } from '../components/CauseLinks';
+import { Loader, SentenceBox } from '../components/LiveInput';
 import { TeardownBoard } from '../components/TeardownBoard';
+import { stages } from '../content/stages';
+import { checksDone, isComplete } from '../progress/progress';
+import type { ProgressStore } from '../progress/useProgress';
 
-export function Home() {
-  const [sentence, setSentence] = useState('');
+export function Home({ live, store }: { live: Live; store: ProgressStore }) {
+  const ids = stages.map((s) => s.id);
+  const done = checksDone(store.progress, ids);
+  const complete = isComplete(store.progress, ids);
+  const next = ids.findIndex((id) => !store.progress.stages[id]?.check);
+  const href = complete ? '#/done' : next < 0 ? '#/final' : `#/stage/${next + 1}`;
+  const label = complete ? 'See my scores' : done === 0 ? 'Take it apart' : `Continue (${done} of 7 done)`;
 
   return (
     <main className="home">
       <header className="home__hero">
         <p className="home__name">Inside the Model</p>
-        <h1>What's inside the model?</h1>
-        <TextArea
-          id="sentence"
-          labelText="Type your own sentence"
-          placeholder="The dog didn't cross the road because it was tired"
-          helperText="Your text stays on this computer."
-          rows={2}
-          value={sentence}
-          onChange={(event) => setSentence(event.target.value)}
-        />
+        <h1 tabIndex={-1}>What's inside the model?</h1>
+        <SentenceBox live={live} />
       </header>
-      <LiveLab text={sentence} />
-      <TeardownBoard />
+      <div className="lab">
+        <Loader live={live} />
+        <div className="home__start">
+          <Button href={href}>{label}</Button>
+        </div>
+      </div>
+      <TeardownBoard progress={store.progress} />
+      <CauseLinks />
     </main>
   );
 }

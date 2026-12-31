@@ -41,7 +41,6 @@ export function LayersPanel({ recording }: { recording: Recording }) {
 
   return (
     <Tile className="lab__panel">
-      <p className="lab__stage">Stage 5</p>
       <h2>Layer by layer</h2>
       <p>
         If the model stopped after this layer, these would be its top three next tokens. It shows
