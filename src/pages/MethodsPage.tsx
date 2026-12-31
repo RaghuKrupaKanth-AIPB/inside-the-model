@@ -5,7 +5,7 @@ import model from '../content/model.json';
 import { stages } from '../content/stages';
 import { index } from '../recorded/data';
 
-const REPO = 'https://github.com/growthstoryadmin-ctrl/inside-the-model';
+const REPO = 'https://github.com/RaghuKrupaKanth-AIPB/inside-the-model';
 
 type Source = { title: string; url: string; supports: string };
 
