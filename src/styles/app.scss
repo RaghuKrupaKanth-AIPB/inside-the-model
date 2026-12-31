@@ -1,0 +1,174 @@
+@use '@carbon/react/scss/config' with (
+  $css--font-face: false
+);
+@use '@carbon/react/scss/reset';
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/themes';
+@use '@carbon/react/scss/zone';
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/components/tile';
+@use '@carbon/react/scss/components/text-area';
+
+// IBM Plex, served from our own site (no outside font service).
+$weights: (300: 'Light', 400: 'Regular', 600: 'SemiBold');
+
+@each $weight, $name in $weights {
+  @font-face {
+    font-family: 'IBM Plex Sans';
+    font-weight: $weight;
+    font-display: swap;
+    src: url('@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-#{$name}.woff2') format('woff2');
+  }
+}
+
+#root > .cds--g100 {
+  min-height: 100vh;
+  background: $background;
+  color: $text-primary;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.home {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 6rem 2rem 8rem;
+}
+
+.home__hero {
+  max-width: 44rem;
+  margin: 0 auto 7rem;
+
+  h1 {
+    @include type-style('fluid-display-01', true);
+    margin: 0 0 3rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .source-label {
+    margin-top: 1rem;
+  }
+}
+
+.home__name {
+  @include type-style('body-compact-01');
+  margin: 0 0 1rem;
+  text-align: center;
+  color: $text-secondary;
+}
+
+.board h2 {
+  @include type-style('heading-04');
+  margin: 0 0 0.5rem;
+}
+
+.board__intro {
+  @include type-style('body-02');
+  max-width: 40rem;
+  margin: 0 0 2.5rem;
+  color: $text-secondary;
+}
+
+.board__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 1312px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stage-card.cds--tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.stage-card__number {
+  @include type-style('label-01');
+  margin: 0 0 0.25rem;
+  color: $text-secondary;
+}
+
+.stage-card__title {
+  @include type-style('heading-03');
+  margin: 0 0 0.75rem;
+}
+
+.stage-card__does {
+  @include type-style('body-01');
+  margin: 0 0 1.25rem;
+}
+
+.stage-card__facts {
+  @include type-style('body-01');
+  margin: 0 0 1.25rem;
+
+  dt {
+    @include type-style('label-01');
+    margin-bottom: 0.25rem;
+    color: $text-secondary;
+  }
+
+  dd {
+    margin: 0 0 1rem;
+  }
+}
+
+.stage-card__myth {
+  @include type-style('body-01');
+  margin-bottom: 1.5rem;
+
+  summary {
+    cursor: pointer;
+    color: $link-primary;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+}
+
+.source-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  @include type-style('label-01');
+}
+
+.source-label__kind {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid $text-secondary;
+  border-radius: 1rem;
+
+  &--live { background: $background-inverse; color: $text-inverse; }
+  &--recorded { border-style: solid; }
+  &--illustration { border-style: dashed; }
+}
+
+.source-label__model {
+  color: $text-secondary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

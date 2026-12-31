@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tokens",
+    "title": "Tokens",
+    "does": "Your text is cut into small pieces called tokens, taken from a fixed list the model was built with.",
+    "like": "Building a sentence out of a fixed box of tiles.",
+    "misconception": "\"One token is one word.\" A word is often split into several tokens, and punctuation gets tokens too.",
+    "product": "You pay and hit limits per token, not per word. Rare spellings and many non-English scripts use more tokens, and splitting is one reason spelling and letter counting go wrong."
+  },
+  {
+    "id": "token-ids",
+    "title": "Token IDs",
+    "does": "Each token is swapped for its number in that fixed list.",
+    "like": "A call number on a library book.",
+    "misconception": "\"The number carries meaning.\" It is only an address. Two numbers that are close need not be related.",
+    "product": "Each model has its own list, so switching models can change the token count, and the cost, for the same text."
+  },
+  {
+    "id": "embeddings",
+    "title": "Embeddings and position",
+    "does": "Each ID looks up a long list of numbers, and the model keeps track of where each token sits in the text.",
+    "like": "A spot on a huge taste map, plus a seat number.",
+    "misconception": "\"Each number stands for one human idea.\" Taken one at a time, most of them do not.",
+    "product": "Lists of numbers that sit close for similar text also power search by meaning. Those features usually run on a separate embedding model."
+  },
+  {
+    "id": "attention",
+    "title": "Attention",
+    "does": "Each token pulls in information from the tokens before it, more from some than from others.",
+    "like": "In a meeting, choosing whose earlier comments to lean on.",
+    "misconception": "\"Attention shows why the model answered that way.\" It is one partial view of where information was pulled from, not an explanation.",
+    "product": "Only a limited amount of text fits at once (the context window). Past that, earlier text is dropped or summarised, and users feel it as \"it forgot\"."
+  },
+  {
+    "id": "layers",
+    "title": "Feed-forward and layers",
+    "does": "Each token is then processed on its own, and this pair of steps, attention then processing, repeats 30 times in this model.",
+    "like": "An assembly line where each station refines the same part.",
+    "misconception": "\"Each layer replaces the one before.\" Each layer adds to what is already there.",
+    "product": "Bigger models usually cost more and reply more slowly, so picking a model size is a product trade-off."
+  },
+  {
+    "id": "probabilities",
+    "title": "Scores to probabilities",
+    "does": "Every token in the vocabulary, all 49,152 of them, gets a score, and the scores are turned into percentages.",
+    "like": "Turning raw votes into percentage shares.",
+    "misconception": "\"A high percentage means it is true.\" It means likely as the next piece of text.",
+    "product": "Temperature, top-k and top-p change which answers can come out and how often. This is why the same question can get different answers."
+  },
+  {
+    "id": "next-token",
+    "title": "Pick and repeat",
+    "does": "One token is picked, added to the text, and the whole process runs again.",
+    "like": "Rolling a weighted die, writing down the result, then rolling again.",
+    "misconception": "\"The whole answer is planned, then printed.\" It is built one token at a time.",
+    "product": "Longer answers cost more and take longer, which is why many products show the reply as it arrives."
+  }
+]
