@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@carbon/react": "1.123.0",
+    "@huggingface/transformers": "4.4.0",
     "@ibm/plex-sans": "2.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

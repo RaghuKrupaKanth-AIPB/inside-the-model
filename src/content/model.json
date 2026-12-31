@@ -2,5 +2,11 @@
   "name": "SmolLM2-135M-Instruct",
   "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
   "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
-  "licence": "Apache-2.0"
+  "licence": "Apache-2.0",
+  "vocabSize": 49152,
+  "endTokenId": 2,
+  "downloads": {
+    "webgpu": { "dtype": "q4f16", "bytes": 119795682 },
+    "wasm": { "dtype": "q8", "bytes": 139252537 }
+  }
 }
