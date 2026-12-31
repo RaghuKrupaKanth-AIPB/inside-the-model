@@ -93,6 +93,12 @@ def main():
         (OUT / f"{sentence['id']}.json").write_text(json.dumps(record, separators=(",", ":")) + "\n")
         print("recorded", sentence["id"], n, "tokens")
 
+    # How many tokens the same short sentence takes in two languages ("I like tea").
+    counts = [
+        {"text": text, "language": language, "tokens": len(tokenizer.encode(text))}
+        for language, text in [("English", "I like tea"), ("Telugu", "నాకు టీ ఇష్టం")]
+    ]
+
     similarity = [
         round(torch.cosine_similarity(a, b, dim=0).item(), 4)
         for a, b in zip(word_vectors[COMPARE["a"]], word_vectors[COMPARE["b"]])
@@ -109,6 +115,7 @@ def main():
         "hiddenSize": model.config.hidden_size,
         "sentences": [{"id": s["id"], "text": s["text"]} for s in sentences],
         "sameWord": {**COMPARE, "similarity": similarity},
+        "tokenCounts": counts,
     }
     (OUT / "index.json").write_text(json.dumps(index, indent=2) + "\n")
 

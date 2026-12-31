@@ -1,0 +1,118 @@
+{
+  "predictions": {
+    "tokens": {
+      "question": "Count the words in your sentence. How many tokens will it become?",
+      "options": ["Fewer than the number of words", "The same as the number of words", "More than the number of words"]
+    },
+    "token-ids": {
+      "question": "\"dog\" with a space in front, and \"dog\" without one. Will they get the same ID?",
+      "options": ["Yes, it is the same word", "No, they get different IDs"],
+      "answer": 1
+    },
+    "embeddings": {
+      "question": "\"bank\" appears in a money sentence and in a river sentence. Before the first layer, are its numbers the same?",
+      "options": ["Yes, exactly the same", "No, the sentence already changes them"],
+      "answer": 0
+    },
+    "attention": {
+      "question": "\"The dog didn't cross the road because it was tired.\" Averaged over the whole model, which gets more of the attention from \"it\"?",
+      "options": ["\"dog\", by a lot", "\"road\", by a lot", "Nearly the same"],
+      "answer": 2
+    },
+    "layers": {
+      "question": "\"The capital of France is\". When does \"Paris\" become the top next token?",
+      "options": ["In the first few layers", "About halfway up", "Only at the very last layer"],
+      "answer": 2
+    },
+    "probabilities": {
+      "question": "Which token will get the biggest share for your sentence?"
+    },
+    "next-token": {
+      "question": "Temperature is 0. You write an answer, then re-roll. Will the answer change?",
+      "options": ["Yes, it will be different", "No, it will be the same"],
+      "answer": 1
+    }
+  },
+  "checks": {
+    "tokens": {
+      "question": "Your product charges by usage. What is usually counted?",
+      "options": ["Words", "Tokens", "Sentences"],
+      "answer": 1,
+      "why": "Models read and write tokens, so limits and prices are counted in tokens."
+    },
+    "token-ids": {
+      "question": "What does a token's ID tell you?",
+      "options": ["How important it is", "What it means", "Where it sits in the model's fixed list"],
+      "answer": 2,
+      "why": "The ID is only an address in the list."
+    },
+    "embeddings": {
+      "question": "What happens to a token ID next?",
+      "options": ["It is used to look up a list of numbers", "It is turned back into a word", "It is sent to a search engine"],
+      "answer": 0,
+      "why": "Everything after this step works on lists of numbers."
+    },
+    "attention": {
+      "question": "Which statement about attention is accurate?",
+      "options": [
+        "It explains why the model gave an answer",
+        "It is one partial view of where information was pulled from",
+        "It lets a token look at the tokens that come later"
+      ],
+      "answer": 1,
+      "why": "Attention shows where information was pulled from, only from earlier tokens, and it is not a full explanation."
+    },
+    "layers": {
+      "question": "What does each layer do to the numbers it receives?",
+      "options": ["Replaces them with new ones", "Adds its own changes to them", "Deletes the unimportant ones"],
+      "answer": 1,
+      "why": "Each layer adds to a running total instead of starting over."
+    },
+    "probabilities": {
+      "question": "A tester says the answers vary too much. What is the first setting to try?",
+      "options": ["Raise the temperature", "Lower the temperature", "Make the prompt use rare words"],
+      "answer": 1,
+      "why": "A lower temperature gives more of the share to the top tokens, so answers vary less."
+    },
+    "next-token": {
+      "question": "How is a long reply produced?",
+      "options": ["Planned in full, then printed", "Copied from a stored answer", "One token at a time, running the model again each time"],
+      "answer": 2,
+      "why": "Each new token is added to the text and the model runs again."
+    }
+  },
+  "final": {
+    "question": "One link is missing from the chain. Which one goes in the gap?",
+    "distractors": ["Look up the answer in a database", "Check the facts", "Plan the whole reply"]
+  },
+  "links": [
+    {
+      "id": "temperature",
+      "chain": ["Raise the temperature", "The bars flatten", "The answer changes more often"],
+      "question": "You raise the temperature. What happens to the bars?",
+      "options": ["The top bar grows", "They even out", "Nothing changes"],
+      "answer": 1
+    },
+    {
+      "id": "language",
+      "chain": ["Write in Telugu", "Many more tokens", "Higher cost, less room"],
+      "question": "The same short sentence in English and in Telugu. Which needs more tokens?",
+      "options": ["English", "Telugu", "About the same"],
+      "answer": 1
+    },
+    {
+      "id": "window",
+      "chain": ["The chat grows long", "Early text no longer fits", "\"It forgot what I said\""],
+      "question": "A chat passes the context window. What can the model still use?",
+      "options": ["Everything ever typed", "Only what still fits", "Only the first message"],
+      "answer": 1
+    },
+    {
+      "id": "later-word",
+      "chain": ["Change a later word", "Earlier tokens cannot see it", "Their attention stays the same"],
+      "question": "You change \"tired\" to \"wide\". What happens to the attention from the earlier token \"it\"?",
+      "options": ["It moves to \"road\"", "It does not change at all", "It becomes random"],
+      "answer": 1
+    }
+  ]
+}
