@@ -162,6 +162,7 @@ export function AttentionPanel({ recording }: { recording: Recording }) {
                       className="map__cell"
                       tabIndex={row === selected ? 0 : -1}
                       title={label}
+                      aria-label={label}
                       data-value={formatPercent(shares[column])}
                       style={{ background: colour(shares[column]) }}
                     >

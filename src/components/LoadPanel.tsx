@@ -1,4 +1,5 @@
 import { Button, InlineNotification, ProgressBar, Tile } from '@carbon/react';
+import { useRef } from 'react';
 import { model } from '../content/stages';
 import type { Engine } from '../model/protocol';
 import type { Status } from '../model/useModel';
@@ -16,7 +17,7 @@ interface Props {
   onLoad: () => void;
 }
 
-export function LoadPanel({ status, engine, progress, error, onLoad }: Props) {
+function Panel({ status, engine, progress, error, onLoad }: Props) {
   if (status === 'ready' && engine) {
     return (
       <p className="lab__running" role="status">
@@ -56,5 +57,19 @@ export function LoadPanel({ status, engine, progress, error, onLoad }: Props) {
         />
       )}
     </Tile>
+  );
+}
+
+export function LoadPanel(props: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  // The load button disappears once pressed, so keep the keyboard's place here.
+  const onLoad = () => {
+    props.onLoad();
+    box.current?.focus();
+  };
+  return (
+    <div ref={box} tabIndex={-1}>
+      <Panel {...props} onLoad={onLoad} />
+    </div>
   );
 }

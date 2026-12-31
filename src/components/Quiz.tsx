@@ -1,5 +1,5 @@
 import { Button, RadioButton, RadioButtonGroup } from '@carbon/react';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 interface Props {
   name: string;
@@ -16,6 +16,13 @@ interface Props {
 export function Quiz({ name, question, options, button, chosen, onAnswer, children }: Props) {
   const [picked, setPicked] = useState<number | null>(null);
   const answered = chosen !== undefined;
+  const result = useRef<HTMLDivElement>(null);
+
+  // The button disappears once used, so move focus to the answer instead of losing it.
+  const submit = () => {
+    onAnswer(picked!);
+    requestAnimationFrame(() => result.current?.focus());
+  };
 
   return (
     <div className="quiz">
@@ -32,11 +39,11 @@ export function Quiz({ name, question, options, button, chosen, onAnswer, childr
         ))}
       </RadioButtonGroup>
       {!answered && (
-        <Button size="md" disabled={picked === null} onClick={() => onAnswer(picked!)}>
+        <Button size="md" disabled={picked === null} onClick={submit}>
           {button}
         </Button>
       )}
-      <div className="quiz__result" role="status">{answered && children}</div>
+      <div className="quiz__result" role="status" tabIndex={-1} ref={result}>{answered && children}</div>
     </div>
   );
 }
