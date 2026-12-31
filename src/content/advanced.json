@@ -1,0 +1,144 @@
+[
+  {
+    "id": "training",
+    "title": "Training and fine-tuning",
+    "does": "First the model is trained on a huge amount of text to predict the next token. Then it is tuned on example conversations and on which answers people preferred.",
+    "like": "A broad education first, then on-the-job coaching.",
+    "misconception": "\"It learns while you chat.\" Chatting does not change the model. Products may save notes and put them back into the text.",
+    "product": "Tone, refusals and habits mostly come from the tuning stages, so two chat models can answer the same request very differently.",
+    "goDeeper": [
+      {
+        "title": "Deep Dive into LLMs like ChatGPT (video)",
+        "by": "Andrej Karpathy",
+        "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+        "price": "Free",
+        "year": 2025
+      },
+      {
+        "title": "Illustrating reinforcement learning from human feedback",
+        "by": "Hugging Face",
+        "url": "https://huggingface.co/blog/rlhf",
+        "price": "Free",
+        "year": 2022
+      }
+    ],
+    "sources": [
+      {
+        "title": "SmolLM2-135M-Instruct model card",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+        "supports": "This model was trained, then tuned on examples and preferences (DPO)"
+      },
+      {
+        "title": "Training language models to follow instructions with human feedback (Ouyang et al.)",
+        "url": "https://arxiv.org/abs/2203.02155",
+        "supports": "Tuning on human preferences"
+      },
+      {
+        "title": "Direct Preference Optimization (Rafailov et al.)",
+        "url": "https://arxiv.org/abs/2305.18290",
+        "supports": "The preference method this model used"
+      }
+    ]
+  },
+  {
+    "id": "context-window",
+    "title": "Context window",
+    "does": "The most tokens the model can work with at one time. This model allows up to 8,192; this page stops at 512 to stay quick.",
+    "like": "A desk that only holds so many pages.",
+    "misconception": "\"A bigger window means everything in it gets used equally well.\" Details in the middle of very long text are used less reliably.",
+    "product": "This is behind \"it forgot what I said\". Decide what your product keeps, drops or summarises, and tell people.",
+    "goDeeper": [
+      {
+        "title": "Context windows (documentation)",
+        "by": "Claude",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "price": "Free"
+      },
+      {
+        "title": "Lost in the Middle (paper)",
+        "by": "Liu et al.",
+        "url": "https://arxiv.org/abs/2307.03172",
+        "price": "Free",
+        "year": 2023
+      }
+    ],
+    "sources": [
+      {
+        "title": "SmolLM2-135M-Instruct configuration",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/main/config.json",
+        "supports": "The 8,192 limit"
+      },
+      {
+        "title": "Lost in the Middle (Liu et al.)",
+        "url": "https://arxiv.org/abs/2307.03172",
+        "supports": "Uneven use of long text"
+      }
+    ]
+  },
+  {
+    "id": "kv-cache",
+    "title": "KV cache",
+    "does": "While writing a reply, the model keeps some working numbers for earlier tokens so it does not recompute them each time.",
+    "like": "Keeping your working notes instead of rereading the whole file for every new line.",
+    "misconception": "\"The cache is the model's memory of you.\" It is temporary working data for the text in hand.",
+    "product": "Long chats use more memory, and the first token of a reply often takes longer than the ones after it.",
+    "goDeeper": [
+      {
+        "title": "How caching works (documentation)",
+        "by": "Hugging Face",
+        "url": "https://huggingface.co/docs/transformers/en/cache_explanation",
+        "price": "Free"
+      },
+      {
+        "title": "KV caching explained",
+        "by": "Hafedh Hichri on Hugging Face",
+        "url": "https://huggingface.co/blog/not-lain/kv-caching",
+        "price": "Free",
+        "year": 2025
+      }
+    ],
+    "sources": [
+      {
+        "title": "How caching works (Hugging Face documentation)",
+        "url": "https://huggingface.co/docs/transformers/en/cache_explanation",
+        "supports": "What is cached and why"
+      }
+    ]
+  },
+  {
+    "id": "moe",
+    "title": "Mixture of experts",
+    "does": "Some models swap one large processing step for several smaller ones, and a router picks a few of them for each token. This model does not.",
+    "like": "A clinic where the front desk sends each visitor to two of eight rooms.",
+    "misconception": "\"Each expert covers one subject, like law or maths.\" In the Mixtral study, the choice showed no obvious pattern by topic.",
+    "product": "A model can be large in total but use only part of itself for each token, which lowers the cost of running it.",
+    "goDeeper": [
+      {
+        "title": "Mixture of Experts explained",
+        "by": "Hugging Face",
+        "url": "https://huggingface.co/blog/moe",
+        "price": "Free",
+        "year": 2023
+      },
+      {
+        "title": "Mixtral of Experts (paper)",
+        "by": "Jiang et al.",
+        "url": "https://arxiv.org/abs/2401.04088",
+        "price": "Free",
+        "year": 2024
+      }
+    ],
+    "sources": [
+      {
+        "title": "Switch Transformers (Fedus et al.)",
+        "url": "https://arxiv.org/abs/2101.03961",
+        "supports": "Routing tokens to experts"
+      },
+      {
+        "title": "Mixtral of Experts (Jiang et al.)",
+        "url": "https://arxiv.org/abs/2401.04088",
+        "supports": "Two of eight experts per token; no clear topic pattern"
+      }
+    ]
+  }
+]

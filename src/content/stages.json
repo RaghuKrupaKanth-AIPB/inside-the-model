@@ -5,7 +5,7 @@
     "does": "Your text is cut into small pieces called tokens, taken from a fixed list the model was built with.",
     "like": "Building a sentence out of a fixed box of tiles.",
     "misconception": "\"One token is one word.\" A word is often split into several tokens, and punctuation gets tokens too.",
-    "product": "You pay and hit limits per token, not per word. Rare spellings and many non-English scripts use more tokens, and splitting is one reason spelling and letter counting go wrong."
+    "product": "You pay and hit limits per token, not per word. Rare spellings and many non-English scripts use more tokens, and splitting is one suspected reason spelling and letter counting go wrong."
   },
   {
     "id": "token-ids",

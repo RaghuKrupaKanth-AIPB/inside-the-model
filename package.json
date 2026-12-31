@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check-links": "node scripts/check_links.mjs"
   },
   "dependencies": {
     "@carbon/icons-react": "11.94.0",
@@ -23,6 +24,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
+    "axe-core": "4.14.1",
     "sass": "1.109.0",
     "typescript": "6.0.3",
     "vite": "8.4.6",

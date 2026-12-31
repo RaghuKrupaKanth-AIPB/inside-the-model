@@ -1,7 +1,9 @@
 import { Button } from '@carbon/react';
 import type { Live } from '../app/useLive';
+import { GoDeeper } from '../components/GoDeeper';
 import { LiveInput } from '../components/LiveInput';
 import { Quiz } from '../components/Quiz';
+import links from '../content/links.json';
 import quiz from '../content/quiz.json';
 import { stages } from '../content/stages';
 import type { ProgressStore } from '../progress/useProgress';
@@ -30,7 +32,7 @@ export function StagePage({ number, live, store }: { number: number; live: Live;
       <section className="lab__panel stage__box" aria-label="Guess first">
         <h2>Guess first</h2>
         {guessed ? (
-          <p className="stage__verdict" role="status">
+          <p id="verdict" className="stage__verdict" role="status" tabIndex={-1}>
             {done.guess ? 'You just thought like a model.' : 'Not this time. Look at what happens below.'}
           </p>
         ) : question ? (
@@ -39,7 +41,10 @@ export function StagePage({ number, live, store }: { number: number; live: Live;
             question={question.question}
             options={question.options}
             button="Lock in my guess"
-            onAnswer={(choice) => store.saveStage(stage.id, { guess: choice === question.answer })}
+            onAnswer={(choice) => {
+              store.saveStage(stage.id, { guess: choice === question.answer });
+              requestAnimationFrame(() => document.getElementById('verdict')?.focus());
+            }}
           />
         ) : (
           <p>Load the model and give it a sentence, then make your guess.</p>
@@ -70,6 +75,12 @@ export function StagePage({ number, live, store }: { number: number; live: Live;
           <p className="stage__verdict">{done?.check?.correct ? 'Right.' : 'Not quite.'}</p>
           <p>The right answer is “{check.options[check.answer]}”. {check.why}</p>
         </Quiz>
+      </section>
+
+      <section className="lab__panel stage__box" aria-label="Go deeper">
+        <h2>Go deeper</h2>
+        <GoDeeper resources={links.goDeeper[stage.id as keyof typeof links.goDeeper]} />
+        <p><a href="#/methods">Sources for this stage</a></p>
       </section>
 
       <nav className="stage__nav" aria-label="Stages">

@@ -731,6 +731,91 @@ $weights: (300: 'Light', 400: 'Regular', 600: 'SemiBold');
   justify-content: center;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.deeper {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  @include type-style('body-01');
+
+  li {
+    margin-bottom: 0.75rem;
+  }
+}
+
+.deeper__meta {
+  display: block;
+  @include type-style('label-01');
+  color: $text-secondary;
+}
+
+.deeper a,
+.advanced a,
+.prose a,
+.site-footer a {
+  color: $link-primary;
+}
+
+.prose {
+  @include type-style('body-01');
+
+  h2 {
+    @include type-style('heading-03');
+    margin: 1rem 0 0.75rem;
+  }
+
+  h3 {
+    @include type-style('heading-02');
+    margin: 1rem 0 0.25rem;
+  }
+
+  p,
+  ul {
+    margin: 0 0 0.75rem;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+    list-style: disc;
+  }
+}
+
+.advanced {
+  margin-top: 6rem;
+
+  h2 {
+    @include type-style('heading-04');
+    margin: 0 0 0.5rem;
+  }
+
+  .deeper {
+    margin-top: 0.75rem;
+  }
+}
+
+.site-footer {
+  padding: 2rem;
+  @include type-style('label-01');
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

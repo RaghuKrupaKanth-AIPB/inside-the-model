@@ -1,5 +1,6 @@
 import { Button } from '@carbon/react';
 import type { Live } from '../app/useLive';
+import { AdvancedCards } from '../components/AdvancedCards';
 import { CauseLinks } from '../components/CauseLinks';
 import { Loader, SentenceBox } from '../components/LiveInput';
 import { TeardownBoard } from '../components/TeardownBoard';
@@ -30,6 +31,7 @@ export function Home({ live, store }: { live: Live; store: ProgressStore }) {
       </div>
       <TeardownBoard progress={store.progress} />
       <CauseLinks />
+      <AdvancedCards />
     </main>
   );
 }
