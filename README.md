@@ -20,3 +20,9 @@ Then open http://localhost:5173.
 ## Where to edit the words
 
 All stage text is in `src/content/stages.json`.
+
+## The live model
+
+The model runs inside your browser, in a background worker (`src/model/worker.ts`). Your text
+never leaves your computer. The first load downloads about 120 MB (graphics chip) or 140 MB
+(processor) from Hugging Face. Add `?engine=wasm` to the address to try the processor version.

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TextArea } from '@carbon/react';
-import { SourceLabel } from '../components/SourceLabel';
+import { LiveLab } from '../components/LiveLab';
 import { TeardownBoard } from '../components/TeardownBoard';
 
 export function Home() {
@@ -15,13 +15,13 @@ export function Home() {
           id="sentence"
           labelText="Type your own sentence"
           placeholder="The dog didn't cross the road because it was tired"
-          helperText="The live model is not connected yet. Your text stays on this computer."
+          helperText="Your text stays on this computer."
           rows={2}
           value={sentence}
           onChange={(event) => setSentence(event.target.value)}
         />
-        <SourceLabel kind="ILLUSTRATION" />
       </header>
+      <LiveLab text={sentence} />
       <TeardownBoard />
     </main>
   );
