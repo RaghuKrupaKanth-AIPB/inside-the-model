@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.claude/
+.vite/
+__pycache__/
+.venv/
+
+# Private planning notes, kept on this laptop only
+Research.md
+BUILD_BRIEF.md

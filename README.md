@@ -1,0 +1,22 @@
+# Inside the Model
+
+A free, open-source web tool that lets product managers and designers take apart a small AI
+language model in their laptop browser.
+
+## Run it
+
+You need Node 22 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+- `npm test` runs the checks.
+- `npm run build` makes the files that go on the web.
+
+## Where to edit the words
+
+All stage text is in `src/content/stages.json`.
