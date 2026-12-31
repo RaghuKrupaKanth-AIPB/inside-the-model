@@ -1,0 +1,91 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "recordedOn": "2026-12-31",
+  "precision": "float32",
+  "torch": "2.8.0",
+  "transformers": "4.57.1",
+  "layers": 30,
+  "heads": 9,
+  "hiddenSize": 576,
+  "sentences": [
+    {
+      "id": "dog-tired",
+      "text": "The dog didn't cross the road because it was tired"
+    },
+    {
+      "id": "dog-wide",
+      "text": "The dog didn't cross the road because it was wide"
+    },
+    {
+      "id": "trophy",
+      "text": "The trophy didn't fit in the suitcase because it was too big"
+    },
+    {
+      "id": "bank-money",
+      "text": "She took her salary and put it in the bank"
+    },
+    {
+      "id": "bank-river",
+      "text": "They had a picnic on the grassy river bank"
+    },
+    {
+      "id": "capital",
+      "text": "The capital of France is"
+    },
+    {
+      "id": "battery",
+      "text": "I love my new phone but the battery is terrible"
+    },
+    {
+      "id": "delete",
+      "text": "Please do not delete my account"
+    },
+    {
+      "id": "jug",
+      "text": "She poured water from the jug into the cup until it was full"
+    },
+    {
+      "id": "update",
+      "text": "Our app crashed after the latest update, so users"
+    }
+  ],
+  "sameWord": {
+    "word": " bank",
+    "a": "bank-money",
+    "b": "bank-river",
+    "similarity": [
+      1.0,
+      0.996,
+      0.9678,
+      0.9189,
+      0.8968,
+      0.8074,
+      0.7664,
+      0.7326,
+      0.7248,
+      0.7343,
+      0.7597,
+      0.7838,
+      0.7921,
+      0.7829,
+      0.7862,
+      0.797,
+      0.8086,
+      0.8091,
+      0.803,
+      0.816,
+      0.8407,
+      0.8348,
+      0.8111,
+      0.7831,
+      0.7263,
+      0.7937,
+      0.8094,
+      0.7779,
+      0.7363,
+      0.766,
+      0.624
+    ]
+  }
+}
