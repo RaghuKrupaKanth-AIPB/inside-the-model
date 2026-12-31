@@ -10,7 +10,7 @@ import { RecordedPicker } from '../components/recorded/RecordedPicker';
 import { TokenPanel } from '../components/TokenPanel';
 import quiz from '../content/quiz.json';
 import { spoken, visible } from '../model/pieces';
-import { countWords, tokenOptions } from './questions';
+import { countSentence, countWords, tokenOptions } from './questions';
 
 export interface Question {
   question: string;
@@ -58,7 +58,7 @@ export function useStageContent(id: string, live: Live): StageContent {
         question: count ? { ...base, answer: tokenOptions(count, countWords(text)) } : null,
         reveal: run.prompt && (
           <>
-            <p className="lab__note">{countWords(text)} words became {count} tokens.</p>
+            <p className="lab__note">{countSentence(countWords(text), count)}</p>
             <TokenPanel prompt={run.prompt} />
           </>
         ),

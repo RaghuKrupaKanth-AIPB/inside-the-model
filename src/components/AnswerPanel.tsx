@@ -1,5 +1,6 @@
 import { Button, Slider, Tile } from '@carbon/react';
 import type { Settings } from '../model/sampling';
+import { useRef } from 'react';
 import { model } from '../content/stages';
 import { MAX_ANSWER_TOKENS } from '../model/limits';
 import { SourceLabel } from './SourceLabel';
@@ -22,6 +23,15 @@ export function AnswerPanel(props: Props) {
   const ended = answerIds.at(-1) === model.endTokenId;
   const full = count >= MAX_ANSWER_TOKENS;
   const shown = answerText.replace('<|im_end|>', '');
+  const buttons = useRef<HTMLDivElement>(null);
+
+  // A truly disabled button drops keyboard focus, so these only say they are unavailable.
+  const press = (off: boolean, run: () => void) => ({
+    'aria-disabled': off,
+    onClick: () => {
+      if (!off) run();
+    },
+  });
 
   return (
     <Tile className="lab__panel">
@@ -41,21 +51,28 @@ export function AnswerPanel(props: Props) {
       {ended && <p className="lab__note">The model picked its end-of-reply token, so it stopped.</p>}
       {full && <p className="lab__note">This page stops at {MAX_ANSWER_TOKENS} answer tokens.</p>}
 
-      <div className="answer__buttons">
-        <Button size="md" disabled={busy || ended || full} onClick={() => onGenerate(1)}>
+      <div className="answer__buttons" ref={buttons}>
+        <Button size="md" {...press(busy || ended || full, () => onGenerate(1))}>
           Add one token
         </Button>
-        <Button size="md" kind="secondary" disabled={busy || ended || full} onClick={() => onGenerate(20)}>
+        <Button size="md" kind="secondary" {...press(busy || ended || full, () => onGenerate(20))}>
           Add up to 20
         </Button>
-        <Button size="md" kind="tertiary" disabled={busy || count === 0} onClick={() => onGenerate(count, [])}>
+        <Button size="md" kind="tertiary" {...press(busy || count === 0, () => onGenerate(count, []))}>
           Re-roll
         </Button>
-        <Button size="md" kind="ghost" disabled={busy || count === 0} onClick={() => onGenerate(0, [])}>
+        <Button size="md" kind="ghost" {...press(busy || count === 0, () => onGenerate(0, []))}>
           Clear
         </Button>
         {busy && (
-          <Button size="md" kind="danger--ghost" onClick={onStop}>
+          <Button
+            size="md"
+            kind="danger--ghost"
+            onClick={() => {
+              onStop();
+              buttons.current?.querySelector('button')?.focus();
+            }}
+          >
             Stop
           </Button>
         )}

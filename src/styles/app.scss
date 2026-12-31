@@ -816,6 +816,11 @@ $weights: (300: 'Light', 400: 'Regular', 600: 'SemiBold');
   }
 }
 
+.answer__buttons .cds--btn[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

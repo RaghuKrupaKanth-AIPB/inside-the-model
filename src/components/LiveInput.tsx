@@ -36,7 +36,10 @@ export function LiveInput({ live }: { live: Live }) {
       {ready && !text && (
         <p className="lab__note">
           The box is empty. Type something, or{' '}
-          <Button size="sm" kind="ghost" onClick={() => live.setText(EXAMPLE)}>use the example sentence</Button>
+          <Button size="sm" kind="ghost" onClick={() => {
+              live.setText(EXAMPLE);
+              document.getElementById('sentence')?.focus();
+            }}>use the example sentence</Button>
         </p>
       )}
       {ready && run.tooManyCharacters && (

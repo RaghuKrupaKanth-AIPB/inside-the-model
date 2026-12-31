@@ -3,7 +3,7 @@ import quiz from './content/quiz.json';
 import { stages } from './content/stages';
 import index from './data/recorded/index.json';
 import capital from './data/recorded/capital.json';
-import { buildChain, tokenOptions } from './pages/questions';
+import { buildChain, countSentence, tokenOptions } from './pages/questions';
 import { EMPTY_PROGRESS, isComplete, parse, record, score } from './progress/progress';
 
 const ids = stages.map((s) => s.id);
@@ -27,6 +27,11 @@ describe('questions', () => {
   it('never says the model thinks, understands or knows', () => {
     // "You just thought like a model" is about the learner, and lives in the page code.
     expect(JSON.stringify(quiz)).not.toMatch(/\b(thinks?|understands?|knows?)\b/i);
+  });
+  it('words the count correctly for one, many and none', () => {
+    expect(countSentence(1, 1)).toBe('1 word became 1 token.');
+    expect(countSentence(10, 11)).toBe('10 words became 11 tokens.');
+    expect(countSentence(0, 1)).toContain('only spaces');
   });
   it('compares tokens with words', () => {
     expect([tokenOptions(9, 10), tokenOptions(10, 10), tokenOptions(11, 10)]).toEqual([0, 1, 2]);
