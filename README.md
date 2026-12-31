@@ -28,3 +28,8 @@ and `src/content/advanced.json`; check they still open with `npm run check-links
 The model runs inside your browser, in a background worker (`src/model/worker.ts`). Your text
 never leaves your computer. The first load downloads about 120 MB (graphics chip) or 140 MB
 (processor) from Hugging Face. Add `?engine=wasm` to the address to try the processor version.
+
+## Licence
+
+The code is under the MIT licence (see `LICENSE`). The model, SmolLM2-135M-Instruct, is made by
+Hugging Face and is under Apache-2.0. Linked courses and articles belong to their authors.
