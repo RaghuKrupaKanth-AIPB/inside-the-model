@@ -1,0 +1,11 @@
+{
+  "dog-tired": {
+    "note": "From \"it\", the average over all layers and heads puts \"dog\" only just above \"road\". Single heads disagree a lot.",
+    "spotlight": { "layer": 14, "head": 9, "why": "A head we picked by hand out of 270 because it leans heavily on \"dog\". Most heads do not." },
+    "compare": "Now pick the \"it was wide\" sentence. The numbers from \"it\" are identical, because \"it\" cannot see the later word."
+  },
+  "dog-wide": {
+    "note": "These numbers for \"it\" match the \"it was tired\" sentence exactly. The word \"wide\" comes later, so \"it\" cannot use it.",
+    "spotlight": { "layer": 14, "head": 9, "why": "The same hand-picked head still leans on \"dog\", although a person would read \"it\" as the road here." }
+  }
+}

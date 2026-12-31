@@ -14,6 +14,9 @@
 @use '@carbon/react/scss/components/text-input';
 @use '@carbon/react/scss/components/progress-bar';
 @use '@carbon/react/scss/components/notification';
+@use '@carbon/react/scss/components/select';
+@use '@carbon/react/scss/components/popover';
+@use '@carbon/react/scss/components/toggletip';
 
 // IBM Plex, served from our own site (no outside font service).
 $weights: (300: 'Light', 400: 'Regular', 600: 'SemiBold');
@@ -329,6 +332,215 @@ $weights: (300: 'Light', 400: 'Regular', 600: 'SemiBold');
 
 .source-label__model {
   color: $text-secondary;
+}
+
+// Stages 3 to 5: recorded examples.
+.lab__panel.cds--tile h3 {
+  @include type-style('heading-02');
+  margin: 2rem 0 0.75rem;
+}
+
+.lab__panel.cds--tile .lab__aside {
+  @include type-style('label-01');
+  margin: 0.75rem 0 0;
+  color: $text-secondary;
+}
+
+.strips,
+.ranked {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include type-style('body-01');
+}
+
+.strips li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.125rem 0;
+
+  svg {
+    flex: 1;
+    height: 1.25rem;
+  }
+}
+
+.strips__token,
+.ranked__token {
+  flex: 0 0 7rem;
+  white-space: pre;
+}
+
+.more {
+  @include type-style('body-01');
+  margin-top: 1rem;
+
+  summary {
+    cursor: pointer;
+    color: $link-primary;
+  }
+}
+
+.more__numbers {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.coming {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  @include type-style('body-compact-01');
+
+  p {
+    margin: 0;
+  }
+}
+
+.tokens-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid $border-subtle-02;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true'] {
+    border-color: $text-primary;
+    background: $layer-selected-02;
+  }
+
+  button:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+}
+
+.selects {
+  display: flex;
+  gap: 1rem;
+
+  > * {
+    flex: 1;
+  }
+}
+
+.hint {
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid $border-strong-02;
+  @include type-style('body-01');
+
+  p {
+    margin: 0 0 0.75rem;
+    font-size: inherit;
+    line-height: inherit;
+  }
+}
+
+.ranked li {
+  display: flex;
+  align-items: center;
+  padding: 0.125rem 0;
+}
+
+.ranked__bar {
+  height: 0.75rem;
+  min-width: 2px;
+  margin-right: 0.5rem;
+  border-radius: 0.125rem;
+
+  &--plain {
+    background: $interactive;
+  }
+}
+
+.map__scroll {
+  overflow-x: auto;
+  margin-top: 0.75rem;
+  padding-bottom: 2rem;
+}
+
+.map {
+  border-collapse: separate;
+  border-spacing: 2px;
+  @include type-style('label-01');
+
+  th {
+    padding: 0 0.25rem;
+    font-weight: 400;
+    white-space: pre;
+    text-align: right;
+  }
+
+  thead th {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: left;
+  }
+
+  td {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+.map__on th {
+  color: $text-primary;
+  font-weight: 600;
+}
+
+.map__cell {
+  position: relative;
+
+  &:focus-visible {
+    outline: 2px solid $focus;
+  }
+
+  &:hover::after,
+  &:focus::after {
+    content: attr(data-value);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: $background-inverse;
+    color: $text-inverse;
+  }
+}
+
+.line {
+  width: 100%;
+
+  text {
+    fill: $text-secondary;
+    font-size: 12px;
+  }
+}
+
+.line__axis {
+  stroke: $border-subtle-02;
+}
+
+.line__path {
+  fill: none;
+  stroke: $interactive;
+  stroke-width: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {

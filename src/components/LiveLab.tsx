@@ -7,6 +7,7 @@ import { useModel } from '../model/useModel';
 import { AnswerPanel } from './AnswerPanel';
 import { LoadPanel } from './LoadPanel';
 import { NextTokenPanel } from './NextTokenPanel';
+import { RecordedLab } from './recorded/RecordedLab';
 import { TokenPanel } from './TokenPanel';
 
 export function LiveLab({ text }: { text: string }) {
@@ -17,7 +18,7 @@ export function LiveLab({ text }: { text: string }) {
   const tokens = run.prompt?.ids.length ?? 0;
 
   return (
-    <section className="lab" aria-label="Live model">
+    <section className="lab" aria-label="The model, stage by stage">
       <LoadPanel status={status} engine={engine} progress={progress} error={error} onLoad={load} />
 
       {ready && !text && <p className="lab__note">Type something above to see its tokens.</p>}
@@ -48,6 +49,7 @@ export function LiveLab({ text }: { text: string }) {
           subtitle={`To stay quick, this page predicts for up to ${MAX_PROMPT_TOKENS}. Shorten the text to see next tokens.`}
         />
       )}
+      <RecordedLab typed={text} />
       {run.prediction && (
         <>
           <NextTokenPanel prediction={run.prediction} settings={settings} onChange={setSettings} />

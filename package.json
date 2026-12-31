@@ -10,13 +10,16 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@carbon/icons-react": "11.94.0",
     "@carbon/react": "1.123.0",
     "@huggingface/transformers": "4.4.0",
     "@ibm/plex-sans": "2.0.0",
+    "d3-scale-chromatic": "3.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@types/d3-scale-chromatic": "3.1.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
