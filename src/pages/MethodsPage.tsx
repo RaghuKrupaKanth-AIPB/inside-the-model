@@ -5,6 +5,8 @@ import model from '../content/model.json';
 import { stages } from '../content/stages';
 import { index } from '../recorded/data';
 
+const REPO = 'https://github.com/growthstoryadmin-ctrl/inside-the-model';
+
 type Source = { title: string; url: string; supports: string };
 
 function Sources({ title, items }: { title: string; items: Source[] }) {
@@ -51,11 +53,20 @@ export function MethodsPage() {
         <h3>RECORDED</h3>
         <p>
           Real output from the same model, saved in advance from {index.sentences.length} sentences on{' '}
-          {index.recordedOn} in full precision ({index.precision}), using Python. The script is
-          scripts/record.py in the project code.
+          {index.recordedOn} in full precision ({index.precision}), using Python. The script is{' '}
+          <ExternalLink href={`${REPO}/blob/main/scripts/record.py`}>scripts/record.py</ExternalLink>.
         </p>
         <h3>ILLUSTRATION</h3>
         <p>A drawing or made-up numbers that show an idea. It is not model output.</p>
+      </section>
+
+      <section>
+        <h2>The code</h2>
+        <p>
+          Everything on this site is open source under the MIT licence:{' '}
+          <ExternalLink href={REPO}>the code on GitHub</ExternalLink>. If you find a mistake, please{' '}
+          <ExternalLink href={`${REPO}/issues`}>report it there</ExternalLink>.
+        </p>
       </section>
 
       <section>
